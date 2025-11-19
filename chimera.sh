@@ -525,8 +525,10 @@ function hex_addresses () {
 function create_words () {
 	# turn input file into an array and omit comma's, short words, and
 	# overly long words
-	mapfile -t dict < <(sed -e "/^.\{,3\}$/d" -e '/^.\{7\}./d' -e "s/[']//g" "$dictionary" \
+	mapfile -t dict < <(sed -e "/^.\{,3\}$/d" -e '/^.\{50\}./d' -e "s/[']//g" "$dictionary" \
 	| iconv -f utf8 -t ascii//TRANSLIT \
+	| sed 's/\r//; s/[[:space:]]*$//' \
+    | sed '/^$/d' \
 	| uniq -u);
 	# two words are chosen from the array at random and concatenated
 	count=1
